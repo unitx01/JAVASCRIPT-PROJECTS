@@ -1,20 +1,47 @@
+/* ===== Layout containers ===== */
+
+/* Main menu box that holds the title, button, and form;
+   "auto" left/right margins center it on the page */
 #menuBG {
     width: 600px;
     height: 470px;
     margin: 10px auto;
 }
 
+/* The form holding the three menu columns (Size, Meats, Veggies) */
 #frmMenu {
     width: 600px;
     height: 200px;
 }
 
+/* ===== Menu columns ===== */
+
+/* Size column: floats to the far left */
+.left {
+    width: 200px;
+    height: 200px;
+    float: left;
+}
+
+/* Meats column: floats to the far right */
+.right {
+    width: 200px;
+    height: 200px;
+    float: right;
+}
+
+/* Veggies column: floats left too, so it lands
+   right after the Size column, in the middle */
 .center {
     width: 200px;
     height: 200px;
     float: left;
 }
 
+/* ===== Receipt / cart area ===== */
+
+/* Cart holds the order text and total;
+   clear: both pushes it below all floated columns */
 #cart {
     clear: both;
     top: 0;
@@ -23,24 +50,7 @@
     height: 200px;
 }
 
-.left {
-    width: 200px;
-    height: 200px;
-    float: left;
-}
-
-.right {
-    width: 200px;
-    height: 200px;
-    float: right;
-}
-
-.center {
-    width: 200px;
-    height: 200px;
-    float: center;
-}
-
+/* Left half of the cart: list of items ordered */
 #showText {
     width: 200px;
     height: 190px;
@@ -48,33 +58,43 @@
     float: left;
 }
 
-#cart {
-    top: 0;
-    margin: 0px auto;
-    width: 400px;
-    height: 200px;
+/* Right half of the cart: the order total */
+#totalPrice {
+    width: 200px;
+    height: 190px;
+    margin: 0 auto;
+    float: right;
 }
 
+/* ===== Button ===== */
+
+/* "Place Order" button: the left margin nudges it toward the center */
 #btnOrder {
     margin: 10px 0px 0px 100px;
     width: 100px;
-    height: 40px
+    height: 40px;
 }
 
+/* ===== Colors and fonts ===== */
+
+/* Page background color */
 body {
     background-color: #2bd599;
 }
 
+/* Main title styling */
 h1 {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: bisque;
 }
 
+/* Column headings (Size:, Meats:, Veggies:) and receipt headings */
 h3 {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     color: blueviolet;
 }
 
+/* Default text style for everything inside divs (menu labels, receipt items) */
 div {
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     color: darkmagenta;

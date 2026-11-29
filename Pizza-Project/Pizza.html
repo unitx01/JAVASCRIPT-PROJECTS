@@ -2,26 +2,45 @@
 <html lang="en">
 
 <head>
+    <!-- Text shown in the browser tab -->
     <title>Pizza Drill Demo</title>
+    <!-- Character encoding so text displays correctly -->
     <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
+    <!-- Makes the page scale properly on phones and tablets -->
     <meta content="width=device-width,initial-scale=1.0" name="viewport">
+    <!-- Link to the JavaScript file; "defer" waits until the page loads to run it -->
     <script src="Pizza_JavaScript/Pizza.js" defer></script>
+    <!-- Link to the CSS stylesheet -->
     <link rel="stylesheet" type="text/css" href="Pizza_CSS/Pizza.css" />
 </head>
 
 <body>
+    <!-- Main container for the whole menu -->
     <div id="menuBG">
+        <!-- Page title -->
         <h1 style="margin:0 0px 0 20px;">Pizza Drill Tutorial</h1>
+
+        <!-- Button that runs getReceipt() in Pizza.js when clicked -->
         <input id="btnOrder" type="button" onclick="getReceipt()" value="Place Order">
+
+        <!-- Form holding all the pizza choices -->
         <form id="frmMenu">
+
+            <!-- Size column: radio buttons, so only one size can be picked.
+                 All share name="Size" so they act as one group.
+                 class="size" lets the JavaScript find them. -->
             <div class="menu left">
                 <h3>Size:</h3>
                 <input class="size" type="radio" name="Size" value="Personal Pizza">Personal Pizza<br>
                 <input class="size" type="radio" name="Size" value="Medium Pizza">Medium Pizza<br>
+                <!-- "checked" makes Large the default selection -->
                 <input class="size" type="radio" name="Size" value="Large Pizza" checked>Large Pizza<br>
                 <input class="size" type="radio" name="Size" value="Extra Large Pizza">Extra Large Pizza<br>
                 <input class="size" type="radio" name="Size" value="Hugh Mungus Pizza">Hugh Mungus Pizza<br>
             </div>
+
+            <!-- Meats column: checkboxes, so multiple meats can be picked.
+                 class="toppings" lets getTopping() find them. -->
             <div class="menu right">
                 <h3>Meats:</h3>
                 <input class="toppings" type="checkbox" name="Topping" value="Pepperoni">Pepperoni<br>
@@ -32,18 +51,23 @@
                 <input class="toppings" type="checkbox" name="Topping" value="Chicken">Chicken<br>
             </div>
 
+            <!-- Veggies column: checkboxes, so multiple veggies can be picked.
+                 class="veggies" lets getVeggies() find them. -->
             <div class="menu center">
                 <h3>Veggies:</h3>
-                <input class="veggies" type="checkbox" name="Topping" value="Mushrooms">Mushrooms<br>
-                <input class="veggies" type="checkbox" name="Topping" value="Pepper">Pepper<br>
-                <input class="veggies" type="checkbox" name="Topping" value="Brocolli">Brocolli<br>
-                <input class="veggies" type="checkbox" name="Topping" value="Lettuce">Lettuce<br>
-                <input class="veggies" type="checkbox" name="Topping" value="Carrot">Carrot<br>
-                <input class="veggies" type="checkbox" name="Topping" value="Corn">Corn<br>
+                <input class="veggies" type="checkbox" name="Veggie" value="Mushrooms">Mushrooms<br>
+                <input class="veggies" type="checkbox" name="Veggie" value="Pepper">Pepper<br>
+                <input class="veggies" type="checkbox" name="Veggie" value="Broccoli">Broccoli<br>
+                <input class="veggies" type="checkbox" name="Veggie" value="Lettuce">Lettuce<br>
+                <input class="veggies" type="checkbox" name="Veggie" value="Carrot">Carrot<br>
+                <input class="veggies" type="checkbox" name="Veggie" value="Corn">Corn<br>
             </div>
 
+            <!-- Cart area where the receipt appears after ordering -->
             <div id="cart">
+                <!-- Filled by JavaScript with the list of items ordered -->
                 <div id="showText"></div>
+                <!-- Filled by JavaScript with the total price -->
                 <div id="totalPrice"></div>
             </div>
         </form>
